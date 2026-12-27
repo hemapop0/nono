@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a1020">
+<title>حكايتنا</title>
+<!--
+  ============================================================
+  حكايتنا — صفحة واحدة، ملف واحد، من غير نت ولا أي مكتبات.
+  ------------------------------------------------------------
+  عايز تغيّر أي حاجة؟ كل الكلام والتواريخ والصور موجودين في
+  آخر الملف، في الجزء المكتوب عليه «الإعدادات».
+  أول حاجة في الإعدادات: اللون الأساسي بتاع الصفحة — سطر واحد
+  تغيّره والصفحة كلها تتلوّن معاه.
+  ============================================================
+-->
+<style>
+/* ============ ١) الأساسيات ============ */
+:root{
+  --gold:#e9c98f;
+  --gold-deep:#c9a469;
+  --gold-line:rgba(233,201,143,.24);
+  --cream:#f8f1e1;
+  --cream-2:#efe3cb;
+  --paper:#fbf5e8;
+  --ink:#3c2d22;
+  --ink-soft:#6d5a4a;
+  --bg:#4a1020;
+  --bg-deep:#2a0812;
+  --bg-soft:#7a1f33;
+  --font: system-ui,-apple-system,"SF Arabic","Geeza Pro","Segoe UI","Noto Sans Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+  --serif: "Geeza Pro","Noto Naskh Arabic","Traditional Arabic",Georgia,"Times New Roman",serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);
+  color:var(--cream);
+  background:
+    radial-gradient(120% 70% at 50% -12%, var(--bg-soft) 0%, transparent 62%),
+    radial-gradient(90% 55% at 8% 108%, var(--bg-soft) 0%, transparent 58%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* غبار نجوم خفيف في الخلفية */
+.dust{position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.5;
+  background-image:
+    radial-gradient(1.6px 1.6px at 18% 22%, rgba(255,240,214,.75), transparent 60%),
+    radial-gradient(1.4px 1.4px at 72% 14%, rgba(255,240,214,.55), transparent 60%),
+    radial-gradient(1.2px 1.2px at 44% 62%, rgba(255,240,214,.5), transparent 60%),
+    radial-gradient(1.8px 1.8px at 86% 54%, rgba(255,240,214,.6), transparent 60%),
+    radial-gradient(1.2px 1.2px at 26% 84%, rgba(255,240,214,.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 62% 92%, rgba(255,240,214,.5), transparent 60%),
+    radial-gradient(1px 1px at 8% 52%, rgba(255,240,214,.4), transparent 60%),
+    radial-gradient(1px 1px at 94% 78%, rgba(255,240,214,.4), transparent 60%);
+  animation:dust 26s ease-in-out infinite alternate;
+}
+@keyframes dust{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-26px,0)}}
+
+.page{position:relative;z-index:1}
+.page::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(70% 45% at 50% -5%, rgba(255,224,180,.10), transparent 72%);
+}
+.wrap{max-width:660px;margin:0 auto;padding:0 22px}
+
+/* ============ ٢) العناوين ============ */
+.eyebrow{
+  display:block;margin:0 0 14px;
+  font-size:12.5px;font-weight:700;letter-spacing:.6px;
+  color:var(--gold);opacity:.85;
+}
+h2.section-title{
+  margin:0 0 10px;font-size:clamp(24px,6.4vw,31px);font-weight:800;line-height:1.5;
+  color:var(--cream);
+}
+.section-sub{
+  margin:0 0 30px;font-size:15px;line-height:1.95;color:rgba(248,241,225,.66);
+  max-width:40ch;
+}
+section.block{padding:64px 0}
+section.block.tight{padding:44px 0}
+
+/* ============ ٣) الغلاف ============ */
+.hero{
+  min-height:88vh;min-height:88svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:72px 22px 56px;
+}
+.seal{
+  width:74px;height:74px;border-radius:50%;
+  display:grid;place-items:center;margin-bottom:26px;
+  background:
+    radial-gradient(circle at 32% 28%, #ffe9c2 0%, var(--gold) 34%, var(--gold-deep) 72%, #8f6a35 100%);
+  box-shadow:0 14px 34px -12px rgba(0,0,0,.6), inset 0 2px 6px rgba(255,255,255,.5), inset 0 -6px 14px rgba(0,0,0,.25);
+  animation:sealFloat 7s ease-in-out infinite;
+}
+@keyframes sealFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.seal svg{width:32px;height:32px}
+
+.hero h1{
+  margin:0 0 16px;font-size:clamp(34px,10vw,52px);font-weight:900;line-height:1.35;
+  background:linear-gradient(180deg,#fff8e9, var(--gold) 55%, var(--gold-deep));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 28px rgba(0,0,0,.35));
+}
+.hero p{
+  margin:0;max-width:30ch;font-size:16px;line-height:2.05;
+  color:rgba(248,241,225,.78);text-wrap:balance;
+}
+.hero .since{
+  margin-top:26px;display:inline-flex;align-items:center;gap:9px;
+  padding:9px 18px;border-radius:999px;
+  border:1px solid var(--gold-line);background:rgba(255,255,255,.045);
+  font-size:13px;color:var(--gold);
+}
+.scroll-cue{
+  margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-size:12px;color:rgba(248,241,225,.45);
+}
+.scroll-cue i{display:block;width:1px;height:46px;
+  background:linear-gradient(180deg,var(--gold),transparent);
+  animation:cue 2.6s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.25;transform:scaleY(.55)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ============ ٤) الجواب ============ */
+.letter{
+  position:relative;margin-top:6px;
+  background:
+    radial-gradient(120% 90% at 20% 0%, #fffaf0 0%, transparent 55%),
+    linear-gradient(170deg,var(--paper) 0%, var(--cream-2) 100%);
+  border-radius:22px;
+  padding:34px 26px 30px;
+  color:var(--ink);
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.75), 0 2px 0 rgba(255,255,255,.35) inset;
+}
+.letter::before{
+  content:"";position:absolute;inset:11px;border-radius:15px;
+  border:1px solid rgba(150,116,70,.30);pointer-events:none;
+}
+.letter .to{
+  margin:0 0 6px;font-family:var(--serif);font-size:13px;letter-spacing:.5px;
+  color:#a17c4c;text-align:center;
+}
+.letter h3{
+  margin:0 0 22px;font-family:var(--serif);font-weight:700;
+  font-size:clamp(24px,6.6vw,30px);line-height:1.6;text-align:center;color:#4a2f1c;
+}
+.letter h3::after{
+  content:"";display:block;width:52px;height:1px;margin:14px auto 0;
+  background:linear-gradient(90deg,transparent,#b08a55,transparent);
+}
+.letter p{
+  position:relative;z-index:1;
+  margin:0 0 15px;font-family:var(--serif);
+  font-size:16.5px;line-height:2.15;color:#43332a;
+}
+.letter p:last-of-type{margin-bottom:0}
+.letter .sign{
+  margin-top:22px;text-align:left;font-family:var(--serif);
+  font-size:15px;color:#8a6438;
+}
+.letter .heart-line{
+  display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 0;
+  color:#b8657c;
+}
+.letter .heart-line span{height:1px;flex:1;max-width:70px;background:rgba(150,116,70,.28)}
+
+/* ============ ٥) الصور ============ */
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.frames .frame:first-child{grid-column:1 / -1;max-width:88%;margin:0 auto 6px}
+.frames .frame:nth-child(2){transform:rotate(1.8deg)}
+.frames .frame:nth-child(3){transform:rotate(-1deg)}
+.frame{
+  position:relative;
+  background:linear-gradient(180deg,#fffaf0,#f4e9d2);
+  padding:11px 11px 0;border-radius:10px;
+  box-shadow:0 26px 50px -26px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.6) inset;
+  transform:rotate(-1.6deg);
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
+}
+.frame:nth-child(2n){transform:rotate(1.8deg)}
+.frame:hover{transform:rotate(0deg) translateY(-3px)}
+.frame .ph{
+  position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;
+  background:linear-gradient(160deg,#2c1a2a,#160d18);
+}
+.frames .frame:first-child .ph{aspect-ratio:4/5}
+.frame .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.frame .ph-empty{
+  position:absolute;inset:0;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;
+  border:1px dashed rgba(233,201,143,.6);border-radius:6px;
+  background:radial-gradient(90% 70% at 50% 20%, rgba(122,31,51,.72), rgba(16,8,18,.96));
+  color:rgba(248,241,225,.85);text-align:center;padding:14px;
+}
+.frame .ph.empty .ph-empty{display:flex}
+.frame .ph-empty b{font-size:13.5px;font-weight:700}
+.frame .ph-empty small{font-size:11px;opacity:.6;direction:ltr;font-family:ui-monospace,monospace}
+.frame .ph-empty svg{width:26px;height:26px;opacity:.8}
+.frame figcaption{padding:10px 5px 12px;text-align:center}
+.frame .cap{
+  margin:0;font-family:var(--serif);font-size:12.5px;line-height:1.65;color:#4a3325;
+}
+.frames .frame:first-child .cap{font-size:15.5px}
+.frame .date{
+  margin:5px 0 0;font-size:10.5px;letter-spacing:.4px;color:#a2804f;
+}
+.frames .frame:first-child .date{font-size:11.5px}
+
+/* ============ ٦) العدّاد ============ */
+.counter{
+  margin-top:8px;padding:30px 20px 26px;border-radius:24px;text-align:center;
+  background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+  border:1px solid var(--gold-line);
+  box-shadow:0 26px 60px -34px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.10);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.counter h3{
+  margin:0 0 20px;font-size:clamp(22px,5.8vw,27px);font-weight:800;color:var(--gold);
+}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.cell{
+  padding:16px 4px 13px;border-radius:16px;
+  background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  border:1px solid rgba(233,201,143,.20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+}
+.cell b{
+  display:block;font-size:clamp(20px,6.2vw,26px);font-weight:800;line-height:1.2;
+  color:#fff6e6;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 22px rgba(233,201,143,.35);
+}
+.cell span{display:block;margin-top:6px;font-size:11px;color:rgba(248,241,225,.6)}
+.counter .since{
+  margin:20px 0 0;font-size:12.5px;color:rgba(248,241,225,.62);
+}
+.counter .since b{color:var(--gold);font-weight:700}
+.counter .note{
+  margin:14px auto 0;max-width:32ch;font-size:14px;line-height:1.95;
+  color:rgba(248,241,225,.72);
+}
+
+/* ============ ٧) الخط الزمني ============ */
+.tl{position:relative;margin-top:6px;padding-right:26px}
+.tl::before{
+  content:"";position:absolute;right:8px;top:10px;bottom:10px;width:1px;
+  background:linear-gradient(180deg,transparent,var(--gold-line) 12%,var(--gold-line) 88%,transparent);
+}
+.tl-item{position:relative;margin-bottom:22px}
+.tl-item:last-child{margin-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;right:-26px;top:22px;width:17px;height:17px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #ffe9c2, var(--gold) 40%, var(--gold-deep) 78%, #7d5a2b);
+  box-shadow:0 0 0 4px rgba(74,16,32,.9), 0 6px 14px -6px rgba(0,0,0,.8);
+}
+.tl-card{
+  background:linear-gradient(170deg,var(--paper),var(--cream-2));
+  border-radius:16px;padding:18px 18px 16px;color:var(--ink);
+  box-shadow:0 20px 40px -26px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.tl-card h4{margin:0 0 7px;font-size:15.5px;font-weight:800;color:#4a2f1c;line-height:1.6}
+.tl-card p{margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.95;color:#5b4636}
+.tl-card .d{
+  display:block;margin-top:11px;font-size:11.5px;letter-spacing:.4px;color:#a2804f;
+}
+
+/* ============ ٨) ذكرياتنا ============ */
+.mem-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mem{
+  background:linear-gradient(180deg,#fffaf0,#f2e6ce);
+  border-radius:12px;padding:8px 8px 0;
+  box-shadow:0 18px 34px -24px rgba(0,0,0,.85);
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
+.mem:hover{transform:translateY(-3px)}
+.mem .ph{position:relative;aspect-ratio:1/1;border-radius:7px;overflow:hidden;
+  background:linear-gradient(160deg,#2c1a2a,#160d18)}
+.mem .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mem .ph-empty{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  border:1px dashed rgba(233,201,143,.55);border-radius:7px;
+  background:radial-gradient(90% 70% at 50% 20%, rgba(122,31,51,.72), rgba(16,8,18,.96));
+  color:rgba(248,241,225,.85);font-size:10.5px;line-height:1.5;text-align:center;padding:8px}
+.mem .ph.empty .ph-empty{display:flex}
+.mem .ph-empty svg{width:18px;height:18px;opacity:.7}
+.mem .ph-empty small{display:none}
+.mem figcaption{padding:9px 4px 11px;font-size:12px;line-height:1.6;color:#4a3325;text-align:center}
+
+/* ============ ٩) النهاية ============ */
+.ending{
+  text-align:center;padding:20px 0 90px;
+}
+.ending .line{
+  margin:0 auto 26px;max-width:32ch;font-size:16px;line-height:2.1;
+  color:rgba(248,241,225,.8);text-wrap:balance;
+}
+.btn-again{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 30px;border-radius:999px;border:1px solid var(--gold-line);
+  background:linear-gradient(180deg, rgba(233,201,143,.22), rgba(233,201,143,.08));
+  color:var(--gold);font:700 15px/1 var(--font);cursor:pointer;
+  transition:transform .2s, background .3s, box-shadow .3s;
+  box-shadow:0 14px 30px -18px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.btn-again:hover{transform:translateY(-2px);background:linear-gradient(180deg, rgba(233,201,143,.3), rgba(233,201,143,.12))}
+.btn-again:active{transform:translateY(1px) scale(.99)}
+.btn-again svg{width:17px;height:17px;stroke-width:2.4}
+.signoff{margin:34px 0 0;font-size:12px;color:rgba(248,241,225,.35);letter-spacing:.4px}
+
+/* ============ ١٠) الحركة عند النزول ============ */
+.reveal{opacity:0;transform:translateY(26px);
+  transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}
+
+/* ============ ١١) الشاشات الكبيرة ============ */
+@media (min-width:720px){
+  section.block{padding:80px 0}
+  .letter{padding:44px 42px 38px}
+  .letter p{font-size:17px}
+  .cgrid{gap:12px}
+  .cell b{font-size:29px}
+  .cell span{font-size:11.5px}
+  .frames{gap:22px}
+  .frames .frame:first-child{max-width:440px}
+  .mem-grid{grid-template-columns:repeat(4,1fr);gap:16px}
+}
+
+/* ============ ١٢) احترام تقليل الحركة ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.15s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="dust" aria-hidden="true"></div>
+
+<div class="page">
+
+  <!-- ================= الغلاف ================= -->
+  <header class="hero">
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5c-1-.7-8-5.2-8-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 8 2.7c0 5-7 9.5-8 10.2z" fill="#5a1020" opacity=".85"/></svg>
+    </div>
+    <h1 id="heroTitle">حكايتنا</h1>
+    <p id="heroSub">من أول يوم لحد دلوقتي… كل حاجة بدأت من كلمة.</p>
+    <div class="since" id="heroSince"></div>
+    <div class="scroll-cue" aria-hidden="true"><span>انزل تحت</span><i></i></div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ================= الجواب ================= -->
+    <section class="block tight" aria-label="الجواب">
+      <article class="letter reveal" id="letter">
+        <p class="to" id="letterTo">لحبيبي</p>
+        <h3 id="letterTitle">أهم شخص في حياتي</h3>
+        <div id="letterBody"></div>
+        <div class="heart-line" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 20.5c-1-.7-8-5.2-8-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 8 2.7c0 5-7 9.5-8 10.2z"/></svg>
+          <span></span>
+        </div>
+        <p class="sign" id="letterSign">— بحبك</p>
+      </article>
+    </section>
+
+    <!-- ================= الصور ================= -->
+    <section class="block" aria-label="صور">
+      <span class="eyebrow reveal" id="photosEyebrow"></span>
+      <h2 class="section-title reveal" id="photosTitle">فاكرة اليوم ده؟</h2>
+      <p class="section-sub reveal" id="photosSub">كل صورة فيهم وراها حكاية.</p>
+      <div class="frames" id="frames"></div>
+    </section>
+
+    <!-- ================= العدّاد ================= -->
+    <section class="block tight" aria-label="الوقت">
+      <div class="counter reveal" id="counter">
+        <h3 id="counterTitle">بقى لنا سوا</h3>
+        <div class="cgrid">
+          <div class="cell"><b id="cd">٠</b><span id="cl-d">يوم</span></div>
+          <div class="cell"><b id="ch">٠٠</b><span id="cl-h">ساعة</span></div>
+          <div class="cell"><b id="cm">٠٠</b><span id="cl-m">دقيقة</span></div>
+          <div class="cell"><b id="cs">٠٠</b><span id="cl-s">ثانية</span></div>
+        </div>
+        <p class="since" id="counterSince"></p>
+        <p class="note" id="counterNote"></p>
+      </div>
+    </section>
+
+    <!-- ================= الخط الزمني ================= -->
+    <section class="block" aria-label="تواريخ">
+      <span class="eyebrow reveal" id="tlEyebrow">تواريخ</span>
+      <h2 class="section-title reveal" id="tlTitle">تواريخ مش هتنساها</h2>
+      <p class="section-sub reveal" id="tlSub">لو رجع بيا الزمن، هعيشهم تاني بنفس الترتيب.</p>
+      <div class="tl" id="tl"></div>
+    </section>
+
+    <!-- ================= ذكرياتنا ================= -->
+    <section class="block" aria-label="ذكرياتنا">
+      <span class="eyebrow reveal" id="memEyebrow">ألبوم</span>
+      <h2 class="section-title reveal" id="memTitle">ذكرياتنا</h2>
+      <p class="section-sub reveal" id="memSub">حاجات صغيرة، بس بتفضل معانا.</p>
+      <div class="mem-grid" id="memGrid"></div>
+    </section>
+
+    <!-- ================= النهاية ================= -->
+    <section class="ending">
+      <p class="line reveal" id="endLine">لو وصلت لهنا، يبقى قريت كل حاجة… وأنا لسه عندي كلام كتير.</p>
+      <button class="btn-again reveal" id="btnAgain" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+        </svg>
+        <span id="againLabel">اقرأها تاني</span>
+      </button>
+      <p class="signoff" id="signoff">اتعمل بحب</p>
+    </section>
+
+  </main>
+</div>
+<script>
+/* =====================================================================
+   ⚙️  الإعدادات — كل حاجة في الصفحة بتتغير من هنا وبس
+   ---------------------------------------------------------------------
+   الكلام والتواريخ والصور… كله تحت. غيّر اللي تحبه، امسح اللي مش عاجبك.
+   ⚠️ كل التواريخ والكابشنز اللي تحت وهمية (مكان للتعديل) — بدّلها بتواريخكم.
+   ===================================================================== */
+const CONFIG = {
+
+  /* ---------- 🎨 اللون الأساسي ---------- */
+  // غيّر اللون ده بس والصفحة كلها (الخلفية والدرجات) تتلوّن معاه.
+  // أمثلة: "#4a1020" نبيتي غامق · "#1f2a4a" كحلي · "#2b3a2a" أخضر غامق · "#4a2a12" بنّي
+  themeColor: "#4a1020",
+
+
+  /* ---------- 📅 تاريخ البداية (بتاع العدّاد) ---------- */
+  // الصيغة: سنة-شهر-يوم T ساعة:دقيقة:ثانية  — الشهور بالميلادي
+  // مثال: "2025-07-21T00:00:00"
+  startDate: "2020-12-24T00:00:00",
+
+
+  /* ---------- 🏠 الغلاف ---------- */
+  hero: {
+    title: "حكايتنا",
+    sub:   "من أول يوم لحد دلوقتي… كل حاجة بدأت من كلمة.",
+    since: ""            // سيبها فاضية وهي هتكتب التاريخ لوحدها من startDate
+  },
+
+
+  /* ---------- 💌 الجواب ---------- */
+  letter: {
+    to:    "لحبيبي",                 // ← السطر الصغير فوق العنوان
+    title: "أهم شخص في حياتي",       // ← عنوان الجواب
+    paragraphs: [
+      "سنة جديدة بتبدأ، وقبل أي حاجة عايز أقولك إني مبسوط إنك في حياتي.",
+      "من أول مرة اتكلمنا، وحاجات كتير في يومي بقت أحلى من غير سبب واضح. الضحكة اللي بتيجي من غير مقدمات، والحكايات اللي بنقعد نلف فيها وننسى الوقت.",
+      "أنا مش من الناس اللي بيعرفوا يكتبوا كلام كبير، بس بعرف حاجة واحدة: إني بحب أكون جنبك في الأيام الحلوة، وفي الأيام اللي مش حلوة كمان.",
+      "بحب فيكي إنك بتسمعيني لما بتكلم كتير، وإنك بتفهمي اللي مش بقوله. وبحب إن معاكي أنا بكون نسخة أحسن من نفسي.",
+      "فاكرة أول مرة قلتلك فيها إني بحبك؟ أنا فاكرها كويس، ولسه بحس بنفس الحاجة كل مرة.",
+      "اتعلمنا في السنين الي فاتت إن الحاجات الحلوة مش بتتكرر، وإن اللي بيفضل معاك في الزحمة هو اللي يستاهل.",
+      "فكل سنة وأنت أقرب حد لقلبي، وكل يوم بيعدّي وأنا متأكد إن اختيارك هو أحسن قرار خدته.",
+      "وباقي الحكاية… نكتبها سوا."
+    ],
+    sign: "— بحبك"
+  },
+
+
+  /* ---------- 📷 الصور الكبيرة ---------- */
+  // عشان تحط صورتك: حط ملف الصورة جنب ملف الصفحة بنفس الاسم اللي هنا،
+  // أو غيّر الاسم لأي اسم صورة عندك (مثال: "images/us.jpg").
+  // لو سيبت الاسم زي ما هو ومفيش صورة، هتلاقي مكان فاضي مكتوب عليه «حط صورتك هنا».
+  photos: {
+    eyebrow: "",
+    title:   "فاكرة اليوم ده؟",
+    sub:     "كل صورة فيهم وراها حكاية.",
+    items: [
+      { src:"/photo 1.jpeg", caption: "فاكرة اليوم ده؟ -- وقفنا تحت السنتر الي ف الطالبيه واتصورنا اول صوره سوا",           date: "27/10/2022", tall: true  },
+      { src: "/photo 2.jpeg", caption: " كنا اول مره نخرج فيها سوا كنا هربانين من الجامعه",      date: "7/12/2025", tall: false },
+      { src: "/photo 3.jpeg", caption: "اليوم الي كله كان ف بيته واحنا ف الشارع ف العاصفه الصفراء ",     date: "2/4/2026",  tall: true  }
+    ]
+  },
+
+
+  /* ---------- ⏳ العدّاد ---------- */
+  counter: {
+    title:       "مع بعض بقالنا",
+    sincePrefix: "من",
+    sinceSuffix: "ولحد دلوقتي",
+    note:        "وكل ثانية بتعدّي، أنا مبسوط إنها بتعدّي معاكي ودايما مع بعض ودايما وجودنا سوا يكون احلى حاجه في حياتنا",
+    labels: { d: "يوم", h: "ساعة", m: "دقيقة", s: "ثانية" }
+  },
+
+
+  /* ---------- 🕰️ الخط الزمني ---------- */
+  timeline: {
+    eyebrow: "",
+    title:   "تواريخ مش هنساها طول عمري",
+    sub:     "لو رجع بيا الزمن، هعيشهم تاني بنفس الترتيب.",
+    items: [
+      { title: "اول مره اكلمك فيها",  text: "كنا صحاب وكنت عايز اكلمك م قبلها بس مكنش ينفع واهو النصيب خلانا اكتر اتنين سند لبعض", date: "24/12/2020" },
+      { title: "اليوم الي اعترفتلك فيه بحبي",  text: "كان قلبي هيقف قبل وبعد مقولتلك بحبك يستتتتتت",           date: "4/9/2022" },
+      { title: "لما امي كلمت امك بردو ده كان اهم يوم بالنسبالي",  text: "كنت عمال اقول لمي اتصلي وقوليلي كذا كذا وربنا هيسترها احنا بس عايزين نعرفها وهي لما كانت بتكلمها كنت كل شويه اخش الاوضه واخرج واسمع طراتيش كلام لحد ما امي خلصت وحكتلي وانتي بردو فتحتي حكتيلي وكان يوم مميز",              date: "18/10/2025" }
+    ]
+  },
+
+
+  /* ---------- 🖼️ ألبوم ذكرياتنا ---------- */
+  // نفس فكرة الصور: حط ملفاتك بنفس الأسماء دي، أو غيّر الأسماء.
+  memories: {
+    eyebrow: "ألبوم",
+    title:   "ذكرياتنا",
+    sub:     "حاجات صغيرة، بس بتفضل معانا.",
+    items: [
+      { src: "/photo 4.jpeg", caption: "اليوم الي كنت فرحان ان مفرحك فيه جامد " },
+      { src: "/photo 5.jpeg", caption: "اول هديه اجبهالك مع انها حاجه بسيطه بس فرحتك جدااااااا اكنها كنز بجد" },
+      { src: "/photo 7.jpeg", caption: "" },
+      { src: "/photo 8.jpeg", caption: "" },
+      { src: "/photo 9.jpeg", caption: "" },
+      { src: "/photo 10.jpeg", caption: "" },
+    ]
+  },
+
+
+  /* ---------- 🌙 النهاية ---------- */
+  ending: {
+    line:       "بحبك وهفضل دايما ولاخر العمر معاكي وف ضهرك وسندك",
+    againLabel: "اقرأها تاني",
+    signoff:    "اتعمل بحب"
+  }
+};
+
+/* =====================================================================
+   من هنا وطالع الكود — مش لازم تلمسه
+   ===================================================================== */
+(function(){
+  "use strict";
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const AR = "٠١٢٣٤٥٦٧٨٩";
+  const ar = v => String(v).replace(/\d/g, d => AR[d]);
+  const pad2 = n => (n < 10 ? "0" + n : String(n));
+
+  /* ---------- ١) تلوين الصفحة من اللون الأساسي ---------- */
+  function applyTheme(hex){
+    const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex).trim());
+    if (!m) return;
+    let r = parseInt(m[1],16)/255, g = parseInt(m[2],16)/255, b = parseInt(m[3],16)/255;
+    const max = Math.max(r,g,b), min = Math.min(r,g,b), l = (max+min)/2;
+    let h = 0, s = 0;
+    if (max !== min){
+      const d = max - min;
+      s = l > .5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = ((g - b) / d + (g < b ? 6 : 0));
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    const H = Math.round(h), S = Math.round(s*100), L = Math.round(l*100);
+    const root = document.documentElement.style;
+    root.setProperty("--bg",      "hsl(" + H + " " + S + "% " + L + "%)");
+    root.setProperty("--bg-deep", "hsl(" + H + " " + Math.max(S-6,20) + "% " + Math.max(Math.round(L*0.45),5) + "%)");
+    root.setProperty("--bg-soft", "hsl(" + H + " " + Math.max(S-4,25) + "% " + Math.min(L+17,44) + "%)");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", hex);
+  }
+  applyTheme(CONFIG.themeColor);
+
+  /* ---------- ٢) التاريخ بالعربي ---------- */
+  const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function arDate(d){
+    return ar(d.getDate()) + " " + MONTHS[d.getMonth()] + " " + ar(d.getFullYear());
+  }
+  function parseStart(){
+    const d = new Date(CONFIG.startDate);
+    return isNaN(d.getTime()) ? new Date() : d;
+  }
+  const START = parseStart();
+
+  /* ---------- ٣) الغلاف ---------- */
+  document.title = CONFIG.hero.title;
+  $("#heroTitle").textContent = CONFIG.hero.title;
+  $("#heroSub").textContent   = CONFIG.hero.sub;
+  $("#heroSince").textContent = CONFIG.hero.since || ("من " + arDate(START));
+
+  /* ---------- ٤) الجواب ---------- */
+  $("#letterTo").textContent    = CONFIG.letter.to;
+  $("#letterTitle").textContent = CONFIG.letter.title;
+  $("#letterSign").textContent  = CONFIG.letter.sign;
+  const lb = $("#letterBody");
+  CONFIG.letter.paragraphs.forEach(t => {
+    const p = document.createElement("p");
+    p.textContent = t;
+    lb.appendChild(p);
+  });
+
+  /* ---------- ٥) الصور ---------- */
+  const CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.2-1.7h6.4L16 6h2.5A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/><circle cx="12" cy="12.3" r="3.4"/></svg>';
+
+  function photoSlot(src, alt , ){
+    const ph = document.createElement("div");
+    ph.className = "ph";
+    const empty = document.createElement("div");
+    empty.className = "ph-empty";
+    empty.innerHTML = CAM + "<b>حط صورتك هنا</b><small></small>";
+    $("small", empty).textContent = src || "صورتك";
+    ph.appendChild(empty);
+    if (src){
+      const img = document.createElement("img");
+      img.alt = alt || "";
+      img.loading = "lazy";
+      img.onerror = () => { img.remove(); ph.classList.add("empty"); };
+      img.src = src;
+      ph.insertBefore(img, empty);
+    } else {
+      ph.classList.add("empty");
+    }
+    return ph;
+  }
+
+  $("#photosEyebrow").textContent = CONFIG.photos.eyebrow;
+  $("#photosTitle").textContent   = CONFIG.photos.title;
+  $("#photosSub").textContent     = CONFIG.photos.sub;
+  const frames = $("#frames");
+  CONFIG.photos.items.forEach((it, i) => {
+    const fig = document.createElement("figure");
+    fig.className = "frame reveal" + (it.tall ? " tall" : "") + " d" + Math.min(i+1,3);
+    fig.style.margin = "0";
+    fig.appendChild(photoSlot(it.src, it.caption));
+    const cap = document.createElement("figcaption");
+    cap.innerHTML = '<p class="cap"></p><p class="date"></p>';
+    $(".cap", cap).textContent  = it.caption || "";
+    $(".date", cap).textContent = it.date || "";
+    fig.appendChild(cap);
+    frames.appendChild(fig);
+  });
+
+  /* ---------- ٦) العدّاد ---------- */
+  $("#counterTitle").textContent = CONFIG.counter.title;
+  $("#counterSince").innerHTML = CONFIG.counter.sincePrefix + ' <b>' + arDate(START) + '</b> ' + CONFIG.counter.sinceSuffix;
+  $("#counterNote").textContent = CONFIG.counter.note;
+  $("#cl-d").textContent = CONFIG.counter.labels.d;
+  $("#cl-h").textContent = CONFIG.counter.labels.h;
+  $("#cl-m").textContent = CONFIG.counter.labels.m;
+  $("#cl-s").textContent = CONFIG.counter.labels.s;
+
+  const cd = $("#cd"), ch = $("#ch"), cm = $("#cm"), cs = $("#cs");
+  function tick(){
+    let diff = Math.max(0, Date.now() - START.getTime());
+    const days  = Math.floor(diff / 86400000); diff -= days * 86400000;
+    const hours = Math.floor(diff / 3600000);  diff -= hours * 3600000;
+    const mins  = Math.floor(diff / 60000);    diff -= mins * 60000;
+    const secs  = Math.floor(diff / 1000);
+    cd.textContent = ar(days);
+    ch.textContent = ar(pad2(hours));
+    cm.textContent = ar(pad2(mins));
+    cs.textContent = ar(pad2(secs));
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- ٧) الخط الزمني ---------- */
+  $("#tlEyebrow").textContent = CONFIG.timeline.eyebrow;
+  $("#tlTitle").textContent   = CONFIG.timeline.title;
+  $("#tlSub").textContent     = CONFIG.timeline.sub;
+  const tl = $("#tl");
+  CONFIG.timeline.items.forEach((it, i) => {
+    const wrapEl = document.createElement("div");
+    wrapEl.className = "tl-item reveal d" + Math.min(i+1,3);
+    const card = document.createElement("div");
+    card.className = "tl-card";
+    card.innerHTML = "<h4></h4><p></p><span class='d'></span>";
+    $("h4", card).textContent = it.title;
+    $("p", card).textContent  = it.text;
+    $(".d", card).textContent = it.date;
+    wrapEl.appendChild(card);
+    tl.appendChild(wrapEl);
+  });
+
+  /* ---------- ٨) ألبوم الذكريات ---------- */
+  $("#memEyebrow").textContent = CONFIG.memories.eyebrow;
+  $("#memTitle").textContent   = CONFIG.memories.title;
+  $("#memSub").textContent     = CONFIG.memories.sub;
+  const grid = $("#memGrid");
+  CONFIG.memories.items.forEach((it, i) => {
+    const fig = document.createElement("figure");
+    fig.className = "mem reveal d" + Math.min(i+1,3);
+    fig.style.margin = "0";
+    fig.appendChild(photoSlot(it.src, it.caption));
+    const cap = document.createElement("figcaption");
+    cap.textContent = it.caption || "";
+    fig.appendChild(cap);
+    grid.appendChild(fig);
+  });
+
+  /* ---------- ٩) النهاية ---------- */
+  $("#endLine").textContent   = CONFIG.ending.line;
+  $("#againLabel").textContent = CONFIG.ending.againLabel;
+  $("#signoff").textContent   = CONFIG.ending.signoff;
+  $("#btnAgain").addEventListener("click", () => {
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  /* ---------- ١٠) ظهور الأقسام وهي بتنزل ---------- */
+  const items = Array.from(document.querySelectorAll(".reveal"));
+  if ("IntersectionObserver" in window){
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold:0.14, rootMargin:"0px 0px -6% 0px"});
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add("in"));
+  }
+})();
+</script>
+</body>
+</html>
